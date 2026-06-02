@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account and profile information including device connection and AI personalization quiz results.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "lokasi": { "type": "string" },
+            "sirkulasi": { "type": "string" },
+            "kapasitas": { "type": "string" },
+            "polutan": { "type": "array", "items": { "type": "string" } },
+            "rentan": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "email", "deviceId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles stored by their UID."
+    }
+  }
+}
